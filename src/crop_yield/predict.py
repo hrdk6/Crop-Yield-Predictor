@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 from pathlib import Path
@@ -17,6 +18,7 @@ from crop_yield.models import prepare_catboost_matrix, prepare_tree_matrix
 
 DEFAULT_BUNDLE_PATH = PROJECT_ROOT / "artifacts" / "models" / "production_bundle.joblib"
 DEFAULT_HISTORY_PATH = PROJECT_ROOT / "artifacts" / "data" / "history_lookup.parquet"
+DEFAULT_HISTORY_GZ_PATH = PROJECT_ROOT / "artifacts" / "data" / "history_dcs.json.gz"
 DEFAULT_METRICS_DIR = PROJECT_ROOT / "artifacts" / "metrics"
 
 
@@ -27,6 +29,7 @@ class CropYieldPredictor:
         self,
         bundle_path: Path | str = DEFAULT_BUNDLE_PATH,
         history_path: Path | str = DEFAULT_HISTORY_PATH,
+        history_gz_path: Path | str = DEFAULT_HISTORY_GZ_PATH,
     ) -> None:
         self.bundle_path = Path(bundle_path)
         if not self.bundle_path.exists():
@@ -46,9 +49,14 @@ class CropYieldPredictor:
         self.trained_through_year: int = int(bundle["trained_through_year"])
 
         self.shap_explainer = shap.TreeExplainer(self.models["lgb_res_l2"])
-        self.history_df: pd.DataFrame | None = (
-            pd.read_parquet(history_path) if Path(history_path).exists() else None
-        )
+        self.history_dcs: dict[str, list[list[float | int]]] | None = None
+        self.history_df: pd.DataFrame | None = None
+        gz_p = Path(history_gz_path)
+        if gz_p.exists():
+            with gzip.open(gz_p, "rt", encoding="utf-8") as f:
+                self.history_dcs = json.load(f)
+        elif Path(history_path).exists():
+            self.history_df = pd.read_parquet(history_path)
 
     def resolve_unit(self, crop: str) -> str:
         return str(self.catalog["crop_unit_map"].get(crop, "Tonnes"))
@@ -281,13 +289,28 @@ class CropYieldPredictor:
 
     def get_history_series(self, state: str, district: str, crop: str, season: str) -> list[dict[str, Any]]:
         """Return historical district-crop-season series for sparklines and comparison."""
+        s, d, c, se = state.strip(), district.strip(), crop.strip(), season.strip()
+        if self.history_dcs is not None:
+            rows = self.history_dcs.get(f"{s}|{d}|{c}|{se}", [])
+            unit = self.resolve_unit(c)
+            return [
+                {
+                    "Year": f"{int(r[0])}-{str(int(r[0]) + 1)[-2:]}",
+                    "year_start": int(r[0]),
+                    "Area": float(r[1]),
+                    "Production": round(float(r[1]) * float(r[2]), 2),
+                    "Yield": float(r[2]),
+                    "Production Units": unit,
+                }
+                for r in rows
+            ]
         if self.history_df is None:
             return []
         m = (
-            (self.history_df["State"] == state.strip())
-            & (self.history_df["District"] == district.strip())
-            & (self.history_df["Crop"] == crop.strip())
-            & (self.history_df["Season"] == season.strip())
+            (self.history_df["State"] == s)
+            & (self.history_df["District"] == d)
+            & (self.history_df["Crop"] == c)
+            & (self.history_df["Season"] == se)
         )
         sub = self.history_df.loc[m].sort_values("year_start")
         return sub[["Year", "year_start", "Area", "Production", "Yield", "Production Units"]].to_dict(

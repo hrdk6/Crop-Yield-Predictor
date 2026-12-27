@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Crop Yield Intelligence · Leak-Free ML Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="badge-row">
+            <span class="pill pill-emerald">LightGBM · XGBoost · CatBoost · Ridge</span>
+            <span class="pill pill-subtle" id="api-status-pill">Connecting API…</span>
+          </div>
+          <h1>India Crop Yield Intelligence</h1>
+          <p class="hero-sub">
+            Leak-free hierarchical spatiotemporal ensemble · Mondrian split conformal intervals · Exact TreeSHAP explainability across 340,414 district-level records (1997–2021)
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="/api/docs" target="_blank" rel="noopener" class="btn btn-ghost">OpenAPI Docs ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Headline KPI Strip -->
+    <section class="kpi-strip" id="kpi-strip">
+      <div class="kpi-card accent-green">
+        <div class="kpi-label">2019-20 Tonnes Log-R²</div>
+        <div class="kpi-value" id="kpi-log-r2">0.951</div>
+        <div class="kpi-sub" id="kpi-raw-r2">Raw R²: 0.930 · n = 18,257</div>
+      </div>
+      <div class="kpi-card accent-teal">
+        <div class="kpi-label">Tonnes RMSLE</div>
+        <div class="kpi-value" id="kpi-rmsle">0.2073</div>
+        <div class="kpi-sub" id="kpi-skill">Skill vs EB Anchor: +31.8%</div>
+      </div>
+      <div class="kpi-card accent-blue">
+        <div class="kpi-label">Median % Error (MdAPE)</div>
+        <div class="kpi-value" id="kpi-mdape">13.5%</div>
+        <div class="kpi-sub" id="kpi-area-wmape">Area-WMAPE: 13.3%</div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div class="kpi-label">90% Conformal Coverage</div>
+        <div class="kpi-value" id="kpi-cov90">92.8%</div>
+        <div class="kpi-sub">Calibrated on 2014–18 OOF</div>
+      </div>
+      <div class="kpi-card accent-indigo">
+        <div class="kpi-label">Cleaned Dataset</div>
+        <div class="kpi-value" id="kpi-rows">340,414</div>
+        <div class="kpi-sub" id="kpi-coverage">794 Districts · 56 Crops</div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs" role="tablist" aria-label="Workbench sections">
+      <button class="tab-btn active" data-tab="predictor" role="tab">Live Yield &amp; Risk Predictor</button>
+      <button class="tab-btn" data-tab="explorer" role="tab">India Crop Explorer</button>
+      <button class="tab-btn" data-tab="arena" role="tab">Model Arena &amp; Validation</button>
+      <button class="tab-btn" data-tab="explain" role="tab">Explainability &amp; Error Audit</button>
+      <button class="tab-btn" data-tab="batch" role="tab">Batch CSV Forecast</button>
+    </nav>
+
+    <!-- TAB 1: LIVE PREDICTOR -->
+    <section class="tab-panel active" id="tab-predictor">
+      <div class="grid-predictor">
+        <aside class="panel">
+          <h2 class="panel-title">Forecast Inputs</h2>
+          <form id="predict-form">
+            <label class="field">
+              <span>State / Union Territory</span>
+              <select id="inp-state" required></select>
+            </label>
+            <label class="field">
+              <span>District</span>
+              <select id="inp-district" required></select>
+            </label>
+            <label class="field">
+              <span>Crop</span>
+              <select id="inp-crop" required></select>
+              <small class="field-hint" id="unit-hint">Official reporting unit: Tonnes / Hectare</small>
+            </label>
+            <label class="field">
+              <span>Season</span>
+              <select id="inp-season" required></select>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Sown Area (Hectares)</span>
+                <input type="number" id="inp-area" min="0.1" step="any" value="250000" required />
+              </label>
+              <label class="field">
+                <span>Forecast Year</span>
+                <select id="inp-year">
+                  <option value="2020" selected>2020-21 (unseen)</option>
+                  <option value="2021">2021-22 (+2 yr)</option>
+                  <option value="2022">2022-23 (+3 yr)</option>
+                  <option value="2019">2019-20 (history)</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="predict-btn">
+              <span class="btn-label">Run Ensemble Forecast</span>
+              <span class="spinner hidden" id="predict-spinner"></span>
+            </button>
+          </form>
+          <div class="callout info-callout">
+            <strong>Leakage guarantee:</strong> Production is excluded from every feature. Live forecasts use the exact <code>CausalFeatureEngine</code> snapshot through <code>2019-20</code>. Strictly held-out <code>2019-20</code> benchmarks (from a <code>&le;2018-19</code> model) appear in <em>Model Arena</em>.
+          </div>
+          <div class="preset-row">
+            <span class="preset-label">Quick presets:</span>
+            <button type="button" class="chip" data-preset="punjab-wheat">Punjab Wheat</button>
+            <button type="button" class="chip" data-preset="up-cane">UP Sugarcane</button>
+            <button type="button" class="chip" data-preset="mh-cotton">MH Cotton (Bales)</button>
+            <button type="button" class="chip" data-preset="kl-coconut">KL Coconut (Nuts)</button>
+            <button type="button" class="chip" data-preset="laddakh">Laddakh (Cold-Start)</button>
+          </div>
+        </aside>
+
+        <div class="results-col">
+          <div id="predict-error" class="callout error-callout hidden"></div>
+          <div class="panel" id="forecast-header-panel">
+            <div class="result-head">
+              <div>
+                <h2 class="panel-title" id="res-title">Select inputs and run forecast</h2>
+                <div class="meta-line" id="res-confidence"></div>
+              </div>
+              <span class="unit-badge" id="res-unit-badge">Tonnes / Ha</span>
+            </div>
+
+            <div id="res-warnings" class="warnings-stack"></div>
+
+            <div class="mini-kpis">
+              <div class="mini-kpi">
+                <span class="kpi-label">Predicted Yield</span>
+                <strong id="res-yield">—</strong>
+                <span class="kpi-sub" id="res-delta">—</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="kpi-label">90% Conformal Band</span>
+                <strong id="res-pi90">—</strong>
+                <span class="kpi-sub" id="res-pi80">80%: —</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="kpi-label">Est. Total Production</span>
+                <strong id="res-prod">—</strong>
+                <span class="kpi-sub" id="res-prod-range">90% range: —</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3>Historical District Trajectory &amp; Conformal Forecast Bands</h3>
+              <div class="chart-wrap"><canvas id="chart-trajectory"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="panel">
+              <h3 class="panel-subtitle">Local TreeSHAP Drivers (Shift vs Historical Prior)</h3>
+              <div class="chart-wrap chart-wrap-sm"><canvas id="chart-local-shap"></canvas></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-subtitle">Ensemble Component Breakdown</h3>
+              <div class="table-scroll">
+                <table class="data-table" id="tbl-components">
+                  <thead><tr><th>Model Component</th><th class="num">Weight</th><th class="num">Prediction</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INDIA CROP EXPLORER -->
+    <section class="tab-panel" id="tab-explorer">
+      <div class="panel">
+        <div class="explorer-bar">
+          <div>
+            <h2 class="panel-title">India Agriculture Historical Explorer (1997-98 to 2019-20)</h2>
+            <p class="panel-desc">Area-weighted national yield trends (<code>Total Production / Total Area</code>) across all 56 crops with native official units.</p>
+          </div>
+          <label class="field inline-field">
+            <span>Select Crop</span>
+            <select id="exp-crop"></select>
+          </label>
+        </div>
+
+        <div class="mini-kpis mini-kpis-4">
+          <div class="mini-kpi"><span class="kpi-label">Official Unit</span><strong id="exp-unit">—</strong></div>
+          <div class="mini-kpi"><span class="kpi-label">Total Records</span><strong id="exp-records">—</strong></div>
+          <div class="mini-kpi"><span class="kpi-label">Cumulative Sown Area</span><strong id="exp-area">—</strong></div>
+          <div class="mini-kpi"><span class="kpi-label">Median District Yield</span><strong id="exp-median">—</strong></div>
+        </div>
+
+        <div class="grid-two">
+          <div class="chart-card">
+            <h3 id="exp-trend-title">National Area-Weighted Yield Trajectory</h3>
+            <div class="chart-wrap"><canvas id="chart-exp-trend"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 id="exp-states-title">Top 15 States by Area-Weighted Yield</h3>
+            <div class="chart-wrap"><canvas id="chart-exp-states"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-subtitle">Data Quality &amp; Unit Hygiene Audit</h3>
+        <div class="mini-kpis mini-kpis-4" id="dq-kpis"></div>
+        <ul class="notes-list" id="dq-notes"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODEL ARENA -->
+    <section class="tab-panel" id="tab-arena">
+      <div class="panel">
+        <h2 class="panel-title">Unit-Stratified 2019-20 Holdout (Untouched vs Clean Sensitivity)</h2>
+        <p class="panel-desc">Single-shot evaluation on 19,000 labeled rows across 33 reporting states/UTs. Models were trained strictly on &le;2018-19 with CV-derived iteration counts.</p>
+        <div class="table-scroll">
+          <table class="data-table" id="tbl-unit-metrics">
+            <thead>
+              <tr>
+                <th>Eval Set</th><th>Unit</th><th class="num">n</th><th class="num">RMSLE</th>
+                <th class="num">RMSE</th><th class="num">MAE</th><th class="num">Raw R²</th>
+                <th class="num">Log-R²</th><th class="num">WMAPE</th><th class="num">Area-WMAPE</th>
+                <th class="num">MdAPE</th><th class="num">Skill vs Anchor</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <h3 class="panel-subtitle">5-Fold Expanding Temporal CV (2014–2018)</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="tbl-cv">
+              <thead><tr><th>Model</th><th class="num">RMSLE All</th><th class="num">Tonnes</th><th class="num">Log-R²</th><th class="num">MdAPE</th><th class="num">Skill</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-subtitle">Held-Out 2019-20 Test Leaderboard</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="tbl-test">
+              <thead><tr><th>Model</th><th class="num">RMSLE All</th><th class="num">Tonnes</th><th class="num">Raw R²</th><th class="num">MdAPE</th><th class="num">Skill</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <h3 class="panel-subtitle">Progressive Feature Ablation (3-Fold Temporal CV, 2016–18)</h3>
+          <div class="chart-wrap"><canvas id="chart-ablation"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-subtitle">Within-Crop Log-R² (Top 18 Crops by Acreage, 2019-20)</h3>
+          <div class="chart-wrap"><canvas id="chart-crop-r2"></canvas></div>
+        </div>
+      </div>
+
+      <div class="mini-kpis mini-kpis-3">
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">Unseen-District Spatial CV</div>
+          <div class="kpi-value" id="arena-spatial">0.2627</div>
+          <div class="kpi-sub">GroupKFold by District · Zero lags · Log-R² 0.920</div>
+        </div>
+        <div class="kpi-card accent-red">
+          <div class="kpi-label">Shared State-Crop-Season Shock Var.</div>
+          <div class="kpi-value" id="arena-shock">49.2%</div>
+          <div class="kpi-sub">Unmeasured weather/monsoon/pest variance bound</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">2020-21 Uttarakhand Forward Audit</div>
+          <div class="kpi-value" id="arena-2020">0.1358</div>
+          <div class="kpi-sub">n = 319 · Log-R² 0.972 · MdAPE 12.5%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXPLAINABILITY & ERROR AUDIT -->
+    <section class="tab-panel" id="tab-explain">
+      <div class="grid-two">
+        <div class="panel">
+          <h3 class="panel-subtitle">Global TreeSHAP Feature Importance (Top 18, 2019-20)</h3>
+          <div class="chart-wrap chart-wrap-tall"><canvas id="chart-global-shap"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-subtitle">SHAP Summary Beeswarm</h3>
+          <img src="/assets/09_shap_beeswarm.png" alt="SHAP Summary Beeswarm" class="diag-img" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <h3 class="panel-subtitle">2019-20 Holdout Calibration &amp; 90% Conformal Bands</h3>
+          <img src="/assets/06_test_calibration_and_conformal.png" alt="Calibration and conformal bands" class="diag-img" loading="lazy" />
+        </div>
+        <div class="panel">
+          <h3 class="panel-subtitle">Largest Synchronized State-Crop Surprises</h3>
+          <img src="/assets/10_weather_shock_residual_events.png" alt="Weather shock residual events" class="diag-img" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <h3 class="panel-subtitle">Within-Crop R² &amp; Error Slices</h3>
+          <img src="/assets/07_within_crop_r2_and_slices.png" alt="Error slices" class="diag-img" loading="lazy" />
+        </div>
+        <div class="panel">
+          <h3 class="panel-subtitle">Multi-Order Unit Heterogeneity</h3>
+          <img src="/assets/02_crop_unit_scale_heterogeneity.png" alt="Unit scale heterogeneity" class="diag-img" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-subtitle">Forensic Error Audit — Largest 25 Log-Errors on 2019-20 Holdout</h3>
+        <div class="callout amber-callout">
+          <strong>Key forensic finding:</strong> 11 of the top 15 largest errors in India occur in <strong>Chhattisgarh Sugarcane (Whole Year)</strong>, whose official median jumped <code>10.3×</code> from <code>1.75 t/ha</code> (2018-19, gur/jaggery-equivalent) to <code>18.05 t/ha</code> (2019-20, fresh cane weight). All rows are retained honestly in evaluation.
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="tbl-worst">
+            <thead><tr><th>State</th><th>District</th><th>Crop</th><th>Season</th><th class="num">Area</th><th class="num">Actual</th><th class="num">Predicted</th><th class="num">90% Band</th><th class="num">|Log Err|</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BATCH CSV FORECAST -->
+    <section class="tab-panel" id="tab-batch">
+      <div class="panel">
+        <h2 class="panel-title">Batch CSV Forecast</h2>
+        <p class="panel-desc">Upload a CSV with columns: <code>state</code>, <code>district</code>, <code>crop</code>, <code>season</code>, <code>area_ha</code> (optional: <code>year_start</code>). Runs live vector inference through <code>POST /api/predict/batch</code>.</p>
+        <div class="batch-controls">
+          <button type="button" class="btn btn-secondary" id="btn-download-template">Download Sample Template CSV</button>
+          <label class="btn btn-primary file-label">
+            Upload CSV &amp; Forecast
+            <input type="file" id="batch-file" accept=".csv,text/csv" hidden />
+          </label>
+          <button type="button" class="btn btn-secondary hidden" id="btn-download-results">Download Predictions CSV</button>
+          <span class="meta-line" id="batch-status"></span>
+        </div>
+        <div id="batch-error" class="callout error-callout hidden"></div>
+        <div class="table-scroll" id="batch-table-wrap">
+          <table class="data-table hidden" id="tbl-batch">
+            <thead><tr><th>State</th><th>District</th><th>Crop</th><th>Season</th><th class="num">Year</th><th class="num">Area (Ha)</th><th>Unit</th><th class="num">Predicted</th><th class="num">90% Low</th><th class="num">90% High</th><th class="num">Est. Prod.</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>India Crop Yield Intelligence · Strictly causal temporal ML · Zero test-set peeking</span>
+      <span>Built with FastAPI · LightGBM · XGBoost · CatBoost · Ridge · SHAP · Chart.js</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

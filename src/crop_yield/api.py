@@ -5,19 +5,12 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from crop_yield.predict import CropYieldPredictor
 
-app = FastAPI(
-    title="India Crop Yield Predictor API",
-    version="1.0.0",
-    description=(
-        "Leak-free hierarchical spatiotemporal ensemble (LightGBM + XGBoost + CatBoost + Ridge) "
-        "with Mondrian conformal 80%/90% prediction intervals and local TreeSHAP explanations."
-    ),
-)
+router = APIRouter()
 
 
 @lru_cache(maxsize=1)
@@ -33,13 +26,14 @@ class PredictRequest(BaseModel):
     area_ha: float = Field(..., gt=0, examples=[250000.0])
     year_start: int | None = Field(default=None, ge=1998, le=2035, examples=[2020])
     include_shap: bool = Field(default=True)
+    include_history: bool = Field(default=False)
 
 
 class BatchPredictRequest(BaseModel):
     records: list[PredictRequest] = Field(..., min_length=1, max_length=5000)
 
 
-@app.get("/health")
+@router.get("/health")
 def health() -> dict[str, Any]:
     pred = get_predictor()
     return {
@@ -51,13 +45,13 @@ def health() -> dict[str, Any]:
     }
 
 
-@app.get("/metadata")
+@router.get("/metadata")
 def metadata() -> dict[str, Any]:
     pred = get_predictor()
     return pred.catalog
 
 
-@app.get("/metrics")
+@router.get("/metrics")
 def metrics() -> dict[str, Any]:
     summary = CropYieldPredictor.load_summary_metrics()
     if not summary:
@@ -65,11 +59,11 @@ def metrics() -> dict[str, Any]:
     return summary
 
 
-@app.post("/predict")
+@router.post("/predict")
 def predict(req: PredictRequest) -> dict[str, Any]:
     pred = get_predictor()
     try:
-        return pred.predict_one(
+        out = pred.predict_one(
             state=req.state,
             district=req.district,
             crop=req.crop,
@@ -78,11 +72,16 @@ def predict(req: PredictRequest) -> dict[str, Any]:
             year_start=req.year_start,
             include_shap=req.include_shap,
         )
+        if req.include_history:
+            out["history_series"] = pred.get_history_series(
+                req.state, req.district, req.crop, req.season
+            )
+        return out
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.post("/predict/batch")
+@router.post("/predict/batch")
 def predict_batch(req: BatchPredictRequest) -> dict[str, Any]:
     pred = get_predictor()
     try:
@@ -92,7 +91,7 @@ def predict_batch(req: BatchPredictRequest) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@app.get("/history")
+@router.get("/history")
 def history(
     state: str = Query(...),
     district: str = Query(...),
@@ -102,3 +101,18 @@ def history(
     pred = get_predictor()
     series = pred.get_history_series(state, district, crop, season)
     return {"count": len(series), "series": series}
+
+
+app = FastAPI(
+    title="India Crop Yield Predictor API",
+    version="1.0.0",
+    description=(
+        "Leak-free hierarchical spatiotemporal ensemble (LightGBM + XGBoost + CatBoost + Ridge) "
+        "with Mondrian conformal 80%/90% prediction intervals and local TreeSHAP explanations."
+    ),
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+)
+# Serve under /api/* for Vercel web frontend AND root paths for direct API compatibility.
+app.include_router(router, prefix="/api")
+app.include_router(router)
