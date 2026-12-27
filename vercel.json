@@ -3,7 +3,7 @@
   "functions": {
     "app.py": {
       "maxDuration": 60,
-      "excludeFiles": "{India Agriculture Crop Production.csv,artifacts/data/cache/**,artifacts/data/cleaned_crop_data.parquet,artifacts/data/history_lookup.parquet,artifacts/data/test_2019_20_predictions.parquet,artifacts/data/extreme_outliers_audit.csv,artifacts/figures/**,tests/**,scripts/**,run_pipeline.py,README.md,public/**}"
+      "excludeFiles": "{*.csv,artifacts/data/{cache/**,*.parquet,*.csv},artifacts/figures/**,tests/**,scripts/**,public/**}"
     }
   }
 }
