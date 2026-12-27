@@ -1,0 +1,46 @@
+{
+  "note": "Partial year (Uttarakhand only, n=319) evaluated with production bundle fit through 2019-20.",
+  "metrics": {
+    "overall_log_space_all_units": {
+      "n": 319,
+      "rmsle": 0.13579092215752347,
+      "mae_log": 0.09829376914410763,
+      "mdape_pct": 12.54589986454623,
+      "within_20_pct": 65.51724137931035,
+      "skill_vs_anchor_pct": 41.72504451524491
+    },
+    "by_unit": {
+      "Tonnes": {
+        "n": 319,
+        "rmse": 1.8790456946945249,
+        "mae": 0.5973207208415691,
+        "r2": 0.968803103391346,
+        "rmsle": 0.13579092215752347,
+        "mae_log": 0.09829376914410763,
+        "log_r2": 0.9715792351804952,
+        "wmape_pct": 14.42644242944208,
+        "smape_pct": 17.32420148317064,
+        "mdape_pct": 12.54589986454623,
+        "within_10_pct": 42.31974921630094,
+        "within_20_pct": 65.51724137931035,
+        "within_30_pct": 84.01253918495298,
+        "area_weighted_wmape_pct": 17.885317422071363,
+        "area_weighted_rmsle": 0.12099431719504614,
+        "skill_vs_ref_pct": 41.72504451524491
+      }
+    }
+  },
+  "conformal_90": {
+    "nominal_coverage_pct": 90.0,
+    "overall_empirical_coverage_pct": 95.92476489028213,
+    "overall_median_log_width": 0.47493924692696843,
+    "by_unit": {
+      "Tonnes": {
+        "n": 319,
+        "empirical_coverage_pct": 95.92476489028213,
+        "median_log_width": 0.47493924692696843,
+        "median_relative_width": 1.0139022064183965
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+step,mode,n_features,target,cv_rmsle_all,cv_rmsle_tonnes,cv_mdape_pct,cv_skill_vs_anchor_pct
+1. Cold-Start (No Area),cold_start_no_area,7,direct_log1p,0.2666,0.25962,19.61,16.92
+2. Cold-Start (+Area),cold_start,8,direct_log1p,0.26314,0.25546,19.04,19.07
+3. +EB Hierarchical Priors,priors_only,32,residual_over_anchor,0.24811,0.24096,17.0,28.05
+"4. +Lags, EWMA & Trends",priors_and_lags,63,residual_over_anchor,0.24478,0.2375,15.45,29.97
+5. +Acreage & Crop-Mix,no_shock,74,residual_over_anchor,0.24519,0.23824,15.16,29.73
+6. Full (No Current Area),no_area,74,residual_over_anchor,0.24156,0.23353,15.43,31.79
+7. Full (Direct log1p),full,85,direct_log1p,0.23893,0.23107,15.65,33.27
+8. Full (Residual L2),full,85,residual_over_anchor,0.24093,0.23261,15.28,32.15
+9. Full (Residual Huber),full,85,residual_over_anchor,0.23916,0.23119,15.39,33.14
+10. Full (Res L2 + Train Clip),full,85,residual_over_anchor,0.24059,0.23263,15.27,32.34

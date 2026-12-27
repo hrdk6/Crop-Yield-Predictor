@@ -1,0 +1,14 @@
+model,cv_rmsle_all,cv_rmsle_tonnes,cv_rmse_tonnes,cv_mae_tonnes,cv_log_r2_tonnes,cv_mdape_tonnes_pct,cv_within20_tonnes_pct,cv_skill_vs_anchor_pct
+Ensemble (Weighted Blend),0.24131,0.23596,17.9239,1.0821,0.9357,15.19,59.08,29.66
+LightGBM (Residual Huber),0.24241,0.23715,17.9136,1.0738,0.935,15.18,59.07,28.96
+"LightGBM (Residual L2, Tuned)",0.24258,0.2373,17.9252,1.0958,0.935,15.37,58.6,28.86
+LightGBM (Direct log1p),0.24262,0.23704,17.9521,1.1156,0.9351,15.46,58.56,29.02
+"XGBoost (Residual, Tuned)",0.24475,0.23926,17.9058,1.0938,0.9339,15.12,59.03,27.68
+"CatBoost (Residual, Tuned)",0.24498,0.23978,17.9355,1.1026,0.9336,15.35,58.69,27.37
+Ridge (Residual),0.24859,0.24332,17.9649,1.1363,0.9316,16.14,57.1,25.21
+Baseline: 3-Yr Rolling Mean,0.27025,0.26641,18.1109,1.3008,0.918,17.9,54.05,10.34
+Baseline: Lag-1 Persistence,0.27523,0.26922,16.8499,1.1186,0.9163,14.62,58.22,8.44
+Baseline: EB Hierarchical Anchor,0.28483,0.28135,18.1673,1.3829,0.9086,19.06,51.8,0.0
+Baseline: DCS Historical Mean,0.30607,0.30221,18.2431,1.4834,0.8945,21.23,47.72,-15.37
+Baseline: State×Crop×Season Mean,0.32602,0.32216,18.3505,1.613,0.8801,23.79,42.99,-31.11
+Baseline: Crop Mean,0.45386,0.44804,19.2983,2.6828,0.7681,38.7,25.04,-153.59

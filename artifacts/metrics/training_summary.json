@@ -1,0 +1,491 @@
+{
+  "elapsed_seconds": 3734.1,
+  "bundle_size_mb": 13.89,
+  "n_features": 85,
+  "feature_cols": [
+    "State",
+    "District",
+    "Crop",
+    "Season",
+    "Production Units",
+    "year_start",
+    "is_aggregate_crop",
+    "prior_global_unit",
+    "prior_crop",
+    "prior_crop_season",
+    "prior_state_crop",
+    "prior_state_crop_season",
+    "prior_district_crop",
+    "prior_dcs",
+    "anchor_prior",
+    "prior_dcs_ewma_03",
+    "prior_dcs_ewma_05",
+    "prior_dcs_win3_mean",
+    "prior_dcs_win5_mean",
+    "prior_dcs_win5_median",
+    "prior_dcs_robust_ewma",
+    "prior_sc_ewma_04",
+    "prior_scs_ewma_04",
+    "district_vs_state_gap",
+    "state_vs_india_gap",
+    "season_vs_crop_gap",
+    "dcs_hist_count",
+    "scs_hist_count",
+    "dc_hist_count",
+    "crop_hist_count",
+    "has_dcs_history",
+    "has_district_history",
+    "dcs_exact_lag1_log",
+    "dcs_exact_lag2_log",
+    "dcs_exact_lag3_log",
+    "dcs_last_log",
+    "dcs_last2_log",
+    "dcs_last3_log",
+    "dcs_years_since_last",
+    "dcs_last_resid",
+    "dcs_last2_resid",
+    "dcs_last_zscore",
+    "dcs_momentum_ewma_vs_mean",
+    "dcs_diff_last_prev",
+    "dcs_trend_slope",
+    "dcs_hist_std",
+    "dcs_hist_zero_rate",
+    "dcs_win5_std",
+    "dcs_win5_min",
+    "dcs_win5_max",
+    "dcs_win5_range",
+    "dcs_mean_minus_median",
+    "dcs_last_minus_anchor",
+    "dcs_trend_projected_delta",
+    "dc_last_log",
+    "sc_exact_lag1_log",
+    "sc_exact_lag2_log",
+    "scs_exact_lag1_log",
+    "scs_trend_slope",
+    "scs_hist_std",
+    "crop_trend_slope",
+    "crop_exact_lag1_log",
+    "crop_hist_std",
+    "log1p_area",
+    "area_vs_dcs_mean_log",
+    "area_vs_dc_mean_log",
+    "area_vs_sc_mean_log",
+    "area_vs_crop_mean_log",
+    "area_vs_dcs_last_log",
+    "prev_district_crop_area_share",
+    "prev_district_total_area_log",
+    "prev_district_crop_count",
+    "prev_district_shannon_entropy",
+    "prev_district_year_gap",
+    "district_all_crops_lag1_resid",
+    "district_all_crops_ewma_resid",
+    "state_all_crops_lag1_resid",
+    "state_all_crops_ewma_resid",
+    "scs_lag1_resid",
+    "sc_lag1_resid",
+    "crop_all_states_lag1_resid",
+    "crop_all_states_ewma_resid",
+    "dcs_last_resid_minus_state_lag1",
+    "district_lag1_shock_count",
+    "state_lag1_shock_count"
+  ],
+  "ensemble_weights": {
+    "ridge_res": 0.0062,
+    "lgb_res_l2": 0.25064,
+    "lgb_res_huber": 0.23134,
+    "lgb_direct": 0.38837,
+    "xgb_res": 0.05643,
+    "cat_res": 0.06703
+  },
+  "unit_specialization_check": {
+    "Tonnes": {
+      "n_val": 81442,
+      "unified_rmsle": 0.2373,
+      "specialized_rmsle": 0.23708,
+      "winner": "specialized"
+    },
+    "Bales": {
+      "n_val": 2545,
+      "unified_rmsle": 0.35682,
+      "specialized_rmsle": 0.34747,
+      "winner": "specialized"
+    },
+    "Nuts": {
+      "n_val": 714,
+      "unified_rmsle": 0.32232,
+      "specialized_rmsle": 0.32331,
+      "winner": "unified"
+    }
+  },
+  "hyperparameters": {
+    "lgb_params": {
+      "num_leaves": 78,
+      "min_child_samples": 58,
+      "subsample": 0.8140371100133884,
+      "colsample_bytree": 0.559683443290552,
+      "reg_alpha": 0.26103669793435735,
+      "reg_lambda": 21.651394156514762,
+      "cat_smooth": 84.62506845497161,
+      "learning_rate": 0.03,
+      "n_estimators": 2000
+    },
+    "xgb_params": {
+      "max_depth": 5,
+      "min_child_weight": 80,
+      "subsample": 0.7745914388472818,
+      "colsample_bytree": 0.6164421215971687,
+      "reg_alpha": 1.1474562280965939,
+      "reg_lambda": 1.7675521967695778,
+      "max_cat_threshold": 48,
+      "learning_rate": 0.03,
+      "n_estimators": 1800,
+      "max_bin": 256
+    },
+    "cat_params": {
+      "depth": 7,
+      "l2_leaf_reg": 2.2710887555135737,
+      "random_strength": 2.1189350465508032,
+      "learning_rate": 0.045,
+      "iterations": 1800
+    },
+    "final_iters_eval_2018": {
+      "lgb_res_l2": 272,
+      "lgb_res_huber": 278,
+      "lgb_direct": 289,
+      "xgb_res": 278,
+      "cat_res": 405
+    },
+    "final_iters_prod_2019": {
+      "lgb_res_l2": 280,
+      "lgb_res_huber": 286,
+      "lgb_direct": 298,
+      "xgb_res": 286,
+      "cat_res": 417
+    },
+    "clip_train_resid": 2.5
+  },
+  "cv_best_iterations": {
+    "lgb_res_l2": [
+      173,
+      243,
+      460,
+      229,
+      802
+    ],
+    "lgb_res_huber": [
+      155,
+      248,
+      607,
+      120,
+      1025
+    ],
+    "lgb_direct": [
+      258,
+      188,
+      491,
+      203,
+      529
+    ],
+    "xgb_res": [
+      159,
+      248,
+      625,
+      89,
+      443
+    ],
+    "cat_res": [
+      440,
+      216,
+      666,
+      174,
+      362
+    ]
+  },
+  "test_2019_20_metrics": {
+    "overall_log_space_all_units": {
+      "n": 19000,
+      "rmsle": 0.2144179673263833,
+      "mae_log": 0.12557900786068604,
+      "mdape_pct": 13.6811857162036,
+      "within_20_pct": 62.92395196966505,
+      "skill_vs_anchor_pct": 30.147108449334347
+    },
+    "by_unit": {
+      "Tonnes": {
+        "n": 18257,
+        "rmse": 3.42064292529742,
+        "mae": 0.9066814563268598,
+        "r2": 0.9297809789983195,
+        "rmsle": 0.20734859632117666,
+        "mae_log": 0.12127678894537317,
+        "log_r2": 0.9508483168487432,
+        "wmape_pct": 17.241059472595907,
+        "smape_pct": 21.861778966491954,
+        "mdape_pct": 13.539653025783036,
+        "within_10_pct": 40.871471636064676,
+        "within_20_pct": 63.38722937791176,
+        "within_30_pct": 76.43738010413811,
+        "area_weighted_wmape_pct": 13.3126308538114,
+        "area_weighted_rmsle": 0.17462876193683605,
+        "skill_vs_ref_pct": 31.82768177133474
+      },
+      "Bales": {
+        "n": 587,
+        "rmse": 2.109666101055835,
+        "mae": 0.9880157073796665,
+        "r2": 0.7745985979848369,
+        "rmsle": 0.3350000831202015,
+        "mae_log": 0.22322482707473124,
+        "log_r2": 0.7666267868387593,
+        "wmape_pct": 24.223220680650453,
+        "smape_pct": 33.63940288591141,
+        "mdape_pct": 19.641815827931662,
+        "within_10_pct": 32.70868824531516,
+        "within_20_pct": 50.936967632027255,
+        "within_30_pct": 62.6916524701874,
+        "area_weighted_wmape_pct": 28.363925714374584,
+        "area_weighted_rmsle": 0.3106962323331881,
+        "skill_vs_ref_pct": 9.585934794735806
+      },
+      "Nuts": {
+        "n": 156,
+        "rmse": 3260.573870937686,
+        "mae": 2183.8727711099805,
+        "r2": 0.5182819364548845,
+        "rmsle": 0.3816200329402646,
+        "mae_log": 0.26165282105441817,
+        "log_r2": 0.47404684646575146,
+        "wmape_pct": 23.638656891158636,
+        "smape_pct": 25.242209638524066,
+        "mdape_pct": 17.70125077607113,
+        "within_10_pct": 32.05128205128205,
+        "within_20_pct": 53.84615384615385,
+        "within_30_pct": 71.15384615384616,
+        "area_weighted_wmape_pct": 22.61801513430406,
+        "area_weighted_rmsle": 0.2971946856747538,
+        "skill_vs_ref_pct": 13.515373021154986
+      }
+    },
+    "by_unit_clean_sensitivity": {
+      "Tonnes": {
+        "n": 18255,
+        "rmse": 3.4158650021034362,
+        "mae": 0.9049453267829224,
+        "r2": 0.9299753706560645,
+        "rmsle": 0.20623029878999732,
+        "mae_log": 0.12107741835773694,
+        "log_r2": 0.9513616443436322,
+        "wmape_pct": 17.212946007414324,
+        "smape_pct": 21.847192758914062,
+        "mdape_pct": 13.538272342069709,
+        "within_10_pct": 40.875952420106344,
+        "within_20_pct": 63.394178589047854,
+        "within_30_pct": 76.44576001754098,
+        "area_weighted_wmape_pct": 13.31254008972412,
+        "area_weighted_rmsle": 0.17462436029790301,
+        "skill_vs_ref_pct": 32.007802543241716
+      },
+      "Bales": {
+        "n": 586,
+        "rmse": 1.6501143467270531,
+        "mae": 0.9352825499467363,
+        "r2": 0.8506726467879283,
+        "rmsle": 0.3205497635750925,
+        "mae_log": 0.21954470080178073,
+        "log_r2": 0.7829574313809802,
+        "wmape_pct": 23.2224561585349,
+        "smape_pct": 33.39776916586951,
+        "mdape_pct": 19.575395854906077,
+        "within_10_pct": 32.76450511945392,
+        "within_20_pct": 51.02389078498294,
+        "within_30_pct": 62.79863481228669,
+        "area_weighted_wmape_pct": 28.363198540740527,
+        "area_weighted_rmsle": 0.3106873724894878,
+        "skill_vs_ref_pct": 10.424287877824911
+      },
+      "Nuts": {
+        "n": 156,
+        "rmse": 3260.573870937686,
+        "mae": 2183.8727711099805,
+        "r2": 0.5182819364548845,
+        "rmsle": 0.3816200329402646,
+        "mae_log": 0.26165282105441817,
+        "log_r2": 0.47404684646575146,
+        "wmape_pct": 23.638656891158636,
+        "smape_pct": 25.242209638524066,
+        "mdape_pct": 17.70125077607113,
+        "within_10_pct": 32.05128205128205,
+        "within_20_pct": 53.84615384615385,
+        "within_30_pct": 71.15384615384616,
+        "area_weighted_wmape_pct": 22.61801513430406,
+        "area_weighted_rmsle": 0.2971946856747538,
+        "skill_vs_ref_pct": 13.515373021154986
+      }
+    },
+    "excluded_outliers_in_sensitivity": 3
+  },
+  "conformal_audit_2019_20": {
+    "80%": {
+      "nominal_coverage_pct": 80.0,
+      "overall_empirical_coverage_pct": 84.2578947368421,
+      "overall_median_log_width": 0.3730370388636514,
+      "by_unit": {
+        "Tonnes": {
+          "n": 18257,
+          "empirical_coverage_pct": 84.38954921400011,
+          "median_log_width": 0.36673923658601393,
+          "median_relative_width": 0.702046989844631
+        },
+        "Bales": {
+          "n": 587,
+          "empirical_coverage_pct": 81.60136286201022,
+          "median_log_width": 0.7986555195279113,
+          "median_relative_width": 0.9457930492050708
+        },
+        "Nuts": {
+          "n": 156,
+          "empirical_coverage_pct": 78.84615384615384,
+          "median_log_width": 0.6789064878973967,
+          "median_relative_width": 0.6796328082571366
+        }
+      },
+      "symmetric_comparison_coverage_pct": 84.63684210526316
+    },
+    "90%": {
+      "nominal_coverage_pct": 90.0,
+      "overall_empirical_coverage_pct": 92.80526315789473,
+      "overall_median_log_width": 0.5578106210027776,
+      "by_unit": {
+        "Tonnes": {
+          "n": 18257,
+          "empirical_coverage_pct": 93.00542257764145,
+          "median_log_width": 0.5473469195242535,
+          "median_relative_width": 1.0636809574845685
+        },
+        "Bales": {
+          "n": 587,
+          "empirical_coverage_pct": 87.56388415672913,
+          "median_log_width": 1.1620212554324159,
+          "median_relative_width": 1.366175383099297
+        },
+        "Nuts": {
+          "n": 156,
+          "empirical_coverage_pct": 89.1025641025641,
+          "median_log_width": 1.0543739167817803,
+          "median_relative_width": 1.085439195676234
+        }
+      },
+      "symmetric_comparison_coverage_pct": 93.05263157894737
+    }
+  },
+  "spatial_cold_start_cv_summary": {
+    "n": 81442,
+    "rmse": 18.08996356585663,
+    "mae": 1.3241587698083703,
+    "r2": 0.32244742015492445,
+    "rmsle": 0.26265494014356106,
+    "mae_log": 0.1708573726683242,
+    "log_r2": 0.9203174261231022,
+    "wmape_pct": 25.43588970634996,
+    "smape_pct": 30.60633919925505,
+    "mdape_pct": 21.17609619565359,
+    "within_10_pct": 27.152757298731938,
+    "within_20_pct": 47.9811756610636,
+    "within_30_pct": 62.792440774599434,
+    "area_weighted_wmape_pct": 20.32137617892098,
+    "area_weighted_rmsle": 0.2325847540588962
+  },
+  "weather_shock_summary": {
+    "icc_state_crop_season_year": 0.492,
+    "icc_state_season_year_monsoon_proxy": 0.1661,
+    "interpretation": "49.2% of remaining log-error variance is shared simultaneously across districts within the same (State, Crop, Season, Year) \u2014 quantifying the upper bound of recoverable signal from external rainfall/temperature/NDVI weather data."
+  },
+  "forward_audit_2020_21": {
+    "note": "Partial year (Uttarakhand only, n=319) evaluated with production bundle fit through 2019-20.",
+    "metrics": {
+      "overall_log_space_all_units": {
+        "n": 319,
+        "rmsle": 0.13579092215752347,
+        "mae_log": 0.09829376914410763,
+        "mdape_pct": 12.54589986454623,
+        "within_20_pct": 65.51724137931035,
+        "skill_vs_anchor_pct": 41.72504451524491
+      },
+      "by_unit": {
+        "Tonnes": {
+          "n": 319,
+          "rmse": 1.8790456946945249,
+          "mae": 0.5973207208415691,
+          "r2": 0.968803103391346,
+          "rmsle": 0.13579092215752347,
+          "mae_log": 0.09829376914410763,
+          "log_r2": 0.9715792351804952,
+          "wmape_pct": 14.42644242944208,
+          "smape_pct": 17.32420148317064,
+          "mdape_pct": 12.54589986454623,
+          "within_10_pct": 42.31974921630094,
+          "within_20_pct": 65.51724137931035,
+          "within_30_pct": 84.01253918495298,
+          "area_weighted_wmape_pct": 17.885317422071363,
+          "area_weighted_rmsle": 0.12099431719504614,
+          "skill_vs_ref_pct": 41.72504451524491
+        }
+      }
+    },
+    "conformal_90": {
+      "nominal_coverage_pct": 90.0,
+      "overall_empirical_coverage_pct": 95.92476489028213,
+      "overall_median_log_width": 0.47493924692696843,
+      "by_unit": {
+        "Tonnes": {
+          "n": 319,
+          "empirical_coverage_pct": 95.92476489028213,
+          "median_log_width": 0.47493924692696843,
+          "median_relative_width": 1.0139022064183965
+        }
+      }
+    }
+  },
+  "top_10_shap_features": [
+    {
+      "feature": "dcs_last_minus_anchor",
+      "mean_abs_shap": 0.022394497886909746
+    },
+    {
+      "feature": "District",
+      "mean_abs_shap": 0.01100641900431343
+    },
+    {
+      "feature": "sc_lag1_resid",
+      "mean_abs_shap": 0.010586197660269903
+    },
+    {
+      "feature": "Crop",
+      "mean_abs_shap": 0.010469611787707896
+    },
+    {
+      "feature": "state_all_crops_ewma_resid",
+      "mean_abs_shap": 0.009303249884421442
+    },
+    {
+      "feature": "State",
+      "mean_abs_shap": 0.007773343922790181
+    },
+    {
+      "feature": "dcs_last_resid",
+      "mean_abs_shap": 0.006901279903051672
+    },
+    {
+      "feature": "year_start",
+      "mean_abs_shap": 0.0067769833644131675
+    },
+    {
+      "feature": "dcs_momentum_ewma_vs_mean",
+      "mean_abs_shap": 0.0063385054117095245
+    },
+    {
+      "feature": "scs_lag1_resid",
+      "mean_abs_shap": 0.005796447481458259
+    }
+  ]
+}

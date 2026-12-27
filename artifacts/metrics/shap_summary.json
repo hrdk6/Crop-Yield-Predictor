@@ -1,0 +1,359 @@
+{
+  "sample_size": 8000,
+  "top_20_features": [
+    {
+      "feature": "dcs_last_minus_anchor",
+      "mean_abs_shap": 0.022394497886909746
+    },
+    {
+      "feature": "District",
+      "mean_abs_shap": 0.01100641900431343
+    },
+    {
+      "feature": "sc_lag1_resid",
+      "mean_abs_shap": 0.010586197660269903
+    },
+    {
+      "feature": "Crop",
+      "mean_abs_shap": 0.010469611787707896
+    },
+    {
+      "feature": "state_all_crops_ewma_resid",
+      "mean_abs_shap": 0.009303249884421442
+    },
+    {
+      "feature": "State",
+      "mean_abs_shap": 0.007773343922790181
+    },
+    {
+      "feature": "dcs_last_resid",
+      "mean_abs_shap": 0.006901279903051672
+    },
+    {
+      "feature": "year_start",
+      "mean_abs_shap": 0.0067769833644131675
+    },
+    {
+      "feature": "dcs_momentum_ewma_vs_mean",
+      "mean_abs_shap": 0.0063385054117095245
+    },
+    {
+      "feature": "scs_lag1_resid",
+      "mean_abs_shap": 0.005796447481458259
+    },
+    {
+      "feature": "prior_global_unit",
+      "mean_abs_shap": 0.004783807988053422
+    },
+    {
+      "feature": "state_vs_india_gap",
+      "mean_abs_shap": 0.004408787523819927
+    },
+    {
+      "feature": "dcs_last2_resid",
+      "mean_abs_shap": 0.0037450753037487077
+    },
+    {
+      "feature": "dcs_mean_minus_median",
+      "mean_abs_shap": 0.0032101212910304157
+    },
+    {
+      "feature": "state_all_crops_lag1_resid",
+      "mean_abs_shap": 0.002977676795955661
+    },
+    {
+      "feature": "dcs_last_zscore",
+      "mean_abs_shap": 0.0027376704408481694
+    },
+    {
+      "feature": "state_lag1_shock_count",
+      "mean_abs_shap": 0.0024121429004683526
+    },
+    {
+      "feature": "scs_hist_count",
+      "mean_abs_shap": 0.0022949940314387724
+    },
+    {
+      "feature": "crop_all_states_lag1_resid",
+      "mean_abs_shap": 0.002259192696409305
+    },
+    {
+      "feature": "crop_hist_count",
+      "mean_abs_shap": 0.0021778965113106712
+    }
+  ],
+  "crop_specific_drivers": {
+    "Rice": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.01686
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01008
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.00867
+      },
+      {
+        "feature": "year_start",
+        "mean_abs_shap": 0.00731
+      },
+      {
+        "feature": "State",
+        "mean_abs_shap": 0.00685
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.00557
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.00542
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.00511
+      }
+    ],
+    "Wheat": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.02111
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01139
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.00959
+      },
+      {
+        "feature": "Crop",
+        "mean_abs_shap": 0.00923
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.0085
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.00799
+      },
+      {
+        "feature": "State",
+        "mean_abs_shap": 0.00741
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.0073
+      }
+    ],
+    "Maize": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.02715
+      },
+      {
+        "feature": "Crop",
+        "mean_abs_shap": 0.0199
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01103
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.01063
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.00859
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.00809
+      },
+      {
+        "feature": "State",
+        "mean_abs_shap": 0.00796
+      },
+      {
+        "feature": "year_start",
+        "mean_abs_shap": 0.00743
+      }
+    ],
+    "Sugarcane": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.02973
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.02061
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01765
+      },
+      {
+        "feature": "scs_lag1_resid",
+        "mean_abs_shap": 0.0145
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.01328
+      },
+      {
+        "feature": "state_vs_india_gap",
+        "mean_abs_shap": 0.01323
+      },
+      {
+        "feature": "crop_all_states_lag1_resid",
+        "mean_abs_shap": 0.01293
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.0093
+      }
+    ],
+    "Potato": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.03962
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01394
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.0133
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.01211
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.00998
+      },
+      {
+        "feature": "scs_lag1_resid",
+        "mean_abs_shap": 0.0097
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.00958
+      },
+      {
+        "feature": "Crop",
+        "mean_abs_shap": 0.009
+      }
+    ],
+    "Soyabean": [
+      {
+        "feature": "Crop",
+        "mean_abs_shap": 0.01872
+      },
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.01784
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01219
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.00888
+      },
+      {
+        "feature": "year_start",
+        "mean_abs_shap": 0.00805
+      },
+      {
+        "feature": "State",
+        "mean_abs_shap": 0.00791
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.00566
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.0052
+      }
+    ],
+    "Cotton(lint)": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.02756
+      },
+      {
+        "feature": "sc_lag1_resid",
+        "mean_abs_shap": 0.01451
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.01326
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.00985
+      },
+      {
+        "feature": "State",
+        "mean_abs_shap": 0.00884
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.00854
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.00805
+      },
+      {
+        "feature": "prior_global_unit",
+        "mean_abs_shap": 0.00787
+      }
+    ],
+    "Coconut": [
+      {
+        "feature": "dcs_last_minus_anchor",
+        "mean_abs_shap": 0.03644
+      },
+      {
+        "feature": "Crop",
+        "mean_abs_shap": 0.02968
+      },
+      {
+        "feature": "District",
+        "mean_abs_shap": 0.0147
+      },
+      {
+        "feature": "dcs_momentum_ewma_vs_mean",
+        "mean_abs_shap": 0.0125
+      },
+      {
+        "feature": "prior_global_unit",
+        "mean_abs_shap": 0.01034
+      },
+      {
+        "feature": "dcs_last_resid",
+        "mean_abs_shap": 0.00993
+      },
+      {
+        "feature": "sc_exact_lag2_log",
+        "mean_abs_shap": 0.00746
+      },
+      {
+        "feature": "state_all_crops_ewma_resid",
+        "mean_abs_shap": 0.00741
+      }
+    ]
+  }
+}

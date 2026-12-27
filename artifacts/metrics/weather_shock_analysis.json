@@ -1,0 +1,139 @@
+{
+  "n_obs_analyzed": 100636,
+  "overall_residual_std_log": 0.2302706574777807,
+  "icc_state_crop_season_year": 0.492,
+  "icc_state_season_year_monsoon_proxy": 0.1661,
+  "interpretation": "49.2% of remaining log-error variance is shared simultaneously across districts within the same (State, Crop, Season, Year) \u2014 quantifying the upper bound of recoverable signal from external rainfall/temperature/NDVI weather data.",
+  "largest_negative_shocks": [
+    {
+      "State": "Madhya Pradesh",
+      "year_start": 2017,
+      "Crop": "Sugarcane",
+      "Season": "Whole Year",
+      "n_districts": 21,
+      "mean_log_resid": -1.855804813799546
+    },
+    {
+      "State": "Bihar",
+      "year_start": 2016,
+      "Crop": "Mesta",
+      "Season": "Kharif",
+      "n_districts": 16,
+      "mean_log_resid": -1.4983920108430118
+    },
+    {
+      "State": "Bihar",
+      "year_start": 2017,
+      "Crop": "Mesta",
+      "Season": "Kharif",
+      "n_districts": 13,
+      "mean_log_resid": -1.2832209213537946
+    },
+    {
+      "State": "Tamil Nadu",
+      "year_start": 2016,
+      "Crop": "Maize",
+      "Season": "Rabi",
+      "n_districts": 29,
+      "mean_log_resid": -1.1519641194823347
+    },
+    {
+      "State": "Tamil Nadu",
+      "year_start": 2017,
+      "Crop": "Cotton(lint)",
+      "Season": "Rabi",
+      "n_districts": 21,
+      "mean_log_resid": -1.1151679876931
+    },
+    {
+      "State": "Tamil Nadu",
+      "year_start": 2017,
+      "Crop": "Cotton(lint)",
+      "Season": "Kharif",
+      "n_districts": 18,
+      "mean_log_resid": -1.0163850949028073
+    },
+    {
+      "State": "Madhya Pradesh",
+      "year_start": 2018,
+      "Crop": "Sugarcane",
+      "Season": "Whole Year",
+      "n_districts": 49,
+      "mean_log_resid": -0.982911291011337
+    },
+    {
+      "State": "Tamil Nadu",
+      "year_start": 2014,
+      "Crop": "Ginger",
+      "Season": "Whole Year",
+      "n_districts": 9,
+      "mean_log_resid": -0.8902274410441195
+    }
+  ],
+  "largest_positive_shocks": [
+    {
+      "State": "Madhya Pradesh",
+      "year_start": 2015,
+      "Crop": "Turmeric",
+      "Season": "Whole Year",
+      "n_districts": 46,
+      "mean_log_resid": 1.8877218043594457
+    },
+    {
+      "State": "Madhya Pradesh",
+      "year_start": 2015,
+      "Crop": "Ginger",
+      "Season": "Whole Year",
+      "n_districts": 48,
+      "mean_log_resid": 1.7569937880832935
+    },
+    {
+      "State": "Chhattisgarh",
+      "year_start": 2019,
+      "Crop": "Sugarcane",
+      "Season": "Whole Year",
+      "n_districts": 21,
+      "mean_log_resid": 1.6703639206384095
+    },
+    {
+      "State": "Odisha",
+      "year_start": 2019,
+      "Crop": "Ginger",
+      "Season": "Kharif",
+      "n_districts": 29,
+      "mean_log_resid": 1.5446872800871578
+    },
+    {
+      "State": "Mizoram",
+      "year_start": 2014,
+      "Crop": "Sugarcane",
+      "Season": "Whole Year",
+      "n_districts": 8,
+      "mean_log_resid": 1.3920813962567171
+    },
+    {
+      "State": "Madhya Pradesh",
+      "year_start": 2019,
+      "Crop": "Sugarcane",
+      "Season": "Whole Year",
+      "n_districts": 49,
+      "mean_log_resid": 1.1633114012200283
+    },
+    {
+      "State": "Karnataka",
+      "year_start": 2018,
+      "Crop": "Garlic",
+      "Season": "Whole Year",
+      "n_districts": 24,
+      "mean_log_resid": 1.1410813579420507
+    },
+    {
+      "State": "Andhra Pradesh",
+      "year_start": 2017,
+      "Crop": "Banana",
+      "Season": "Whole Year",
+      "n_districts": 13,
+      "mean_log_resid": 1.0958126864925655
+    }
+  ]
+}

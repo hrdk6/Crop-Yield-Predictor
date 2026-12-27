@@ -1,0 +1,394 @@
+{
+  "raw_rows": 345407,
+  "cleaned_rows": 340414,
+  "dropped_rows": 4993,
+  "dropped_structural_rows": 33,
+  "dropped_missing_production_rows": 4960,
+  "missing_production_with_imputed_zero_yield": 4960,
+  "retained_explicit_zero_yield_rows": 1024,
+  "raw_missing_counts": {
+    "State": 0,
+    "District": 0,
+    "Crop": 32,
+    "Year": 0,
+    "Season": 1,
+    "Area": 33,
+    "Area Units": 0,
+    "Production": 4993,
+    "Production Units": 0,
+    "Yield": 33
+  },
+  "duplicate_composite_keys": 0,
+  "yield_eq_production_div_area_max_diff": 1.4210854715202004e-14,
+  "yield_eq_production_div_area_mismatches_gt_1e3": 0,
+  "unique_states": 36,
+  "unique_state_district_pairs": 793,
+  "unique_crops": 56,
+  "unique_seasons": [
+    "Autumn",
+    "Kharif",
+    "Rabi",
+    "Summer",
+    "Whole Year",
+    "Winter"
+  ],
+  "year_range": [
+    "1997-98",
+    "2020-21"
+  ],
+  "aggregate_crop_rows": 13614,
+  "unit_summary": [
+    {
+      "Production Units": "Bales",
+      "rows": 10524,
+      "crops": 3,
+      "crop_list": [
+        "Cotton(lint)",
+        "Jute",
+        "Mesta"
+      ],
+      "yield_min": 0.0,
+      "yield_median": 2.352,
+      "yield_p99": 18.869295565867528,
+      "yield_max": 300.0
+    },
+    {
+      "Production Units": "Nuts",
+      "rows": 2891,
+      "crops": 1,
+      "crop_list": [
+        "Coconut"
+      ],
+      "yield_min": 0.0,
+      "yield_median": 8109.886494489225,
+      "yield_p99": 21576.130156129177,
+      "yield_max": 43958.333333333336
+    },
+    {
+      "Production Units": "Tonnes",
+      "rows": 326999,
+      "crops": 52,
+      "crop_list": [
+        "Arecanut",
+        "Arhar/Tur",
+        "Bajra",
+        "Banana",
+        "Barley",
+        "Black pepper",
+        "Cardamom",
+        "Cashewnut",
+        "Castor seed",
+        "Coriander",
+        "Cowpea(Lobia)",
+        "Dry Ginger",
+        "Dry chillies",
+        "Garlic",
+        "Ginger",
+        "Gram",
+        "Groundnut",
+        "Guar seed",
+        "Horse-gram",
+        "Jowar",
+        "Khesari",
+        "Linseed",
+        "Maize",
+        "Masoor",
+        "Moong(Green Gram)",
+        "Moth",
+        "Niger seed",
+        "Oilseeds total",
+        "Onion",
+        "Other Cereals",
+        "Other Kharif pulses",
+        "Other Rabi pulses",
+        "Other Summer Pulses",
+        "Peas & beans (Pulses)",
+        "Potato",
+        "Ragi",
+        "Rapeseed &Mustard",
+        "Rice",
+        "Safflower",
+        "Sannhamp",
+        "Sesamum",
+        "Small millets",
+        "Soyabean",
+        "Sugarcane",
+        "Sunflower",
+        "Sweet potato",
+        "Tapioca",
+        "Tobacco",
+        "Turmeric",
+        "Urad",
+        "Wheat",
+        "other oilseeds"
+      ],
+      "yield_min": 0.0,
+      "yield_median": 1.0,
+      "yield_p99": 70.94308340842792,
+      "yield_max": 9801.0
+    }
+  ],
+  "year_summary": [
+    {
+      "Year": "1997-98",
+      "year_start": 1997,
+      "rows": 8549,
+      "states": 22,
+      "districts": 483,
+      "crops": 50,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "1998-99",
+      "year_start": 1998,
+      "rows": 12014,
+      "states": 29,
+      "districts": 543,
+      "crops": 52,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "1999-00",
+      "year_start": 1999,
+      "rows": 12939,
+      "states": 30,
+      "districts": 560,
+      "crops": 52,
+      "zero_yield_rows": 163
+    },
+    {
+      "Year": "2000-01",
+      "year_start": 2000,
+      "rows": 13488,
+      "states": 33,
+      "districts": 546,
+      "crops": 53,
+      "zero_yield_rows": 151
+    },
+    {
+      "Year": "2001-02",
+      "year_start": 2001,
+      "rows": 13239,
+      "states": 33,
+      "districts": 545,
+      "crops": 53,
+      "zero_yield_rows": 154
+    },
+    {
+      "Year": "2002-03",
+      "year_start": 2002,
+      "rows": 14047,
+      "states": 34,
+      "districts": 568,
+      "crops": 53,
+      "zero_yield_rows": 216
+    },
+    {
+      "Year": "2003-04",
+      "year_start": 2003,
+      "rows": 14514,
+      "states": 34,
+      "districts": 583,
+      "crops": 53,
+      "zero_yield_rows": 246
+    },
+    {
+      "Year": "2004-05",
+      "year_start": 2004,
+      "rows": 13888,
+      "states": 34,
+      "districts": 587,
+      "crops": 53,
+      "zero_yield_rows": 21
+    },
+    {
+      "Year": "2005-06",
+      "year_start": 2005,
+      "rows": 13775,
+      "states": 34,
+      "districts": 593,
+      "crops": 53,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2006-07",
+      "year_start": 2006,
+      "rows": 14313,
+      "states": 34,
+      "districts": 595,
+      "crops": 54,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2007-08",
+      "year_start": 2007,
+      "rows": 14411,
+      "states": 34,
+      "districts": 605,
+      "crops": 54,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2008-09",
+      "year_start": 2008,
+      "rows": 14813,
+      "states": 34,
+      "districts": 613,
+      "crops": 55,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2009-10",
+      "year_start": 2009,
+      "rows": 14949,
+      "states": 34,
+      "districts": 617,
+      "crops": 55,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2010-11",
+      "year_start": 2010,
+      "rows": 14622,
+      "states": 34,
+      "districts": 621,
+      "crops": 54,
+      "zero_yield_rows": 0
+    },
+    {
+      "Year": "2011-12",
+      "year_start": 2011,
+      "rows": 15828,
+      "states": 34,
+      "districts": 632,
+      "crops": 54,
+      "zero_yield_rows": 1
+    },
+    {
+      "Year": "2012-13",
+      "year_start": 2012,
+      "rows": 15043,
+      "states": 34,
+      "districts": 637,
+      "crops": 54,
+      "zero_yield_rows": 1
+    },
+    {
+      "Year": "2013-14",
+      "year_start": 2013,
+      "rows": 15962,
+      "states": 35,
+      "districts": 643,
+      "crops": 54,
+      "zero_yield_rows": 1
+    },
+    {
+      "Year": "2014-15",
+      "year_start": 2014,
+      "rows": 15382,
+      "states": 35,
+      "districts": 655,
+      "crops": 54,
+      "zero_yield_rows": 21
+    },
+    {
+      "Year": "2015-16",
+      "year_start": 2015,
+      "rows": 16222,
+      "states": 35,
+      "districts": 657,
+      "crops": 54,
+      "zero_yield_rows": 26
+    },
+    {
+      "Year": "2016-17",
+      "year_start": 2016,
+      "rows": 17263,
+      "states": 35,
+      "districts": 682,
+      "crops": 55,
+      "zero_yield_rows": 3
+    },
+    {
+      "Year": "2017-18",
+      "year_start": 2017,
+      "rows": 17787,
+      "states": 35,
+      "districts": 682,
+      "crops": 55,
+      "zero_yield_rows": 7
+    },
+    {
+      "Year": "2018-19",
+      "year_start": 2018,
+      "rows": 18047,
+      "states": 35,
+      "districts": 686,
+      "crops": 55,
+      "zero_yield_rows": 1
+    },
+    {
+      "Year": "2019-20",
+      "year_start": 2019,
+      "rows": 19000,
+      "states": 33,
+      "districts": 695,
+      "crops": 55,
+      "zero_yield_rows": 12
+    },
+    {
+      "Year": "2020-21",
+      "year_start": 2020,
+      "rows": 319,
+      "states": 1,
+      "districts": 13,
+      "crops": 30,
+      "zero_yield_rows": 0
+    }
+  ],
+  "dropped_top_states": {
+    "Haryana": 1374,
+    "Rajasthan": 620,
+    "Chhattisgarh": 553,
+    "Tamil Nadu": 474,
+    "Madhya Pradesh": 451,
+    "Maharashtra": 307,
+    "Kerala": 228,
+    "Andhra Pradesh": 201,
+    "Karnataka": 171,
+    "Uttar Pradesh": 146
+  },
+  "dropped_top_crops": {
+    "Sesamum": 305,
+    "Moong(Green Gram)": 288,
+    "Sannhamp": 279,
+    "Urad": 192,
+    "Castor seed": 185,
+    "Maize": 178,
+    "Cotton(lint)": 157,
+    "Gram": 144,
+    "Sunflower": 140,
+    "Other Rabi pulses": 138
+  },
+  "split_counts": {
+    "train_cv_pool_1997_2018": 321095,
+    "test_holdout_2019_20": 19000,
+    "partial_forward_2020_21": 319
+  },
+  "test_2019_20_states": 33,
+  "partial_2020_21_states": [
+    "Uttarakhand"
+  ],
+  "new_states_in_test_only": [
+    "Laddakh"
+  ],
+  "data_quality_notes": [
+    "West Bengal 1997-98 'Oilseeds total' contains 10 rows with Area 2.2M-8.6M Ha (100x area/production entry scale; Yield ratio 0.54-1.16 t/ha remains realistic).",
+    "Extreme unit-error yield outliers exist (e.g., Cashewnut 9,801 t/ha, Onion 4,070 t/ha, Maharashtra 1997-98 Maize 1,100-1,494 t/ha) likely from kg/ha entered as tonnes/ha.",
+    "Laddakh (KARGIL, Other Cereals) appears for the first time in 2019-20 (real cold-start UT).",
+    "2020-21 contains only 319 rows (Uttarakhand only) and is audited separately from the national 2019-20 holdout.",
+    "Production is mathematically identical to Yield * Area (max diff ~ 0); Production is strictly excluded from ALL features."
+  ],
+  "flagged_extreme_outliers_total": 96,
+  "flagged_extreme_outliers_test_2019_20": 3
+}

@@ -1,0 +1,101 @@
+{
+  "naive_r2_illusion": {
+    "crop_mean_only_r2_mixed_units_raw": 0.7893,
+    "crop_mean_only_r2_tonnes_raw": 0.1882,
+    "crop_mean_only_r2_tonnes_log1p": 0.7956,
+    "dcs_in_sample_r2_tonnes_log1p": 0.9436,
+    "insight": "Simply predicting each crop's mean yields a deceptively high raw R^2 when units (Nuts/Ha vs Tonnes/Ha) or extreme crops (Sugarcane vs Sesamum) are pooled. Therefore we MUST report unit-stratified metrics, skill scores vs causal baselines, and within-crop R^2."
+  },
+  "top_15_crops_by_area_mha": [
+    {
+      "Crop": "Rice",
+      "Production Units": "Tonnes",
+      "area_mha": 995.0
+    },
+    {
+      "Crop": "Wheat",
+      "Production Units": "Tonnes",
+      "area_mha": 664.49
+    },
+    {
+      "Crop": "Cotton(lint)",
+      "Production Units": "Bales",
+      "area_mha": 232.21
+    },
+    {
+      "Crop": "Soyabean",
+      "Production Units": "Tonnes",
+      "area_mha": 204.41
+    },
+    {
+      "Crop": "Bajra",
+      "Production Units": "Tonnes",
+      "area_mha": 198.92
+    },
+    {
+      "Crop": "Maize",
+      "Production Units": "Tonnes",
+      "area_mha": 180.26
+    },
+    {
+      "Crop": "Jowar",
+      "Production Units": "Tonnes",
+      "area_mha": 178.56
+    },
+    {
+      "Crop": "Gram",
+      "Production Units": "Tonnes",
+      "area_mha": 176.99
+    },
+    {
+      "Crop": "Groundnut",
+      "Production Units": "Tonnes",
+      "area_mha": 132.57
+    },
+    {
+      "Crop": "Rapeseed &Mustard",
+      "Production Units": "Tonnes",
+      "area_mha": 130.09
+    },
+    {
+      "Crop": "Sugarcane",
+      "Production Units": "Tonnes",
+      "area_mha": 102.98
+    },
+    {
+      "Crop": "Arhar/Tur",
+      "Production Units": "Tonnes",
+      "area_mha": 82.82
+    },
+    {
+      "Crop": "Moong(Green Gram)",
+      "Production Units": "Tonnes",
+      "area_mha": 75.56
+    },
+    {
+      "Crop": "Urad",
+      "Production Units": "Tonnes",
+      "area_mha": 73.82
+    },
+    {
+      "Crop": "Guar seed",
+      "Production Units": "Tonnes",
+      "area_mha": 68.78
+    }
+  ],
+  "season_distribution": {
+    "Kharif": 136165,
+    "Rabi": 99805,
+    "Whole Year": 67265,
+    "Summer": 21974,
+    "Winter": 8238,
+    "Autumn": 6967
+  },
+  "data_quality_highlights": {
+    "raw_rows": 345407,
+    "cleaned_rows": 340414,
+    "dropped_missing_production_rows": 4960,
+    "retained_explicit_zero_yield_rows": 1024,
+    "flagged_extreme_outliers_total": 96
+  }
+}
